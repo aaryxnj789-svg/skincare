@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TresCare | The Future of Bio-Adaptive Wellness</title>
+    <meta name="description" content="TresCare merges AI-driven health vitals with regenerative skincare. Experience the synergy of nature and high-performance science.">
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BeautySalon",
+      "name": "TresCare",
+      "description": "AI-Powered Bio-Adaptive Skincare & Wellness",
+      "url": "https://trescare.co.in",
+      "brand": {
+        "@type": "Brand",
+        "name": "TresCare"
+      }
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#0D2B22', // Deep Emerald
+                        'accent': '#C5A358',  // Muted Gold
+                        'stone': '#F4F2EE',   // Warm Bone
+                        'clay': '#E6E2DA',
+                        'glass': 'rgba(255, 255, 255, 0.03)',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    letterSpacing: {
+                        'widest': '.25em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #F4F2EE; color: #0D2B22; overflow-x: hidden; }
+        
+        /* Smooth Scroll Simulation */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Custom Glassmorphism */
+        .glass-nav {
+            background: rgba(244, 242, 238, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(13, 43, 34, 0.05);
+        }
+
+        /* Parallax Image Container */
+        .parallax-container { overflow: hidden; position: relative; }
+        .parallax-img { transition: transform 0.1s linear; will-change: transform; }
+
+        /* Magnetic Button feel */
+        .btn-magnetic {
+            transition: transform 0.3s ease-out;
+            display: inline-block;
+        }
+
+        /* Custom Scroll Snap for SPA feeling */
+        .snap-section {
+            scroll-snap-align: start;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Animated Grainy Background */
+        .noise {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 9999; pointer-events: none; opacity: 0.04;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="noise"></div>
+
+    <nav class="fixed w-full z-50 glass-nav px-8 py-6 flex justify-between items-center">
+        <div class="text-2xl font-serif tracking-tighter font-bold">TRESCARE</div>
+        
+        <div class="hidden md:flex space-x-12 text-[10px] uppercase tracking-widest font-medium">
+            <a href="#philosophy" class="hover:text-accent transition-colors">Philosophy</a>
+            <a href="#collection" class="hover:text-accent transition-colors">Collection</a>
+            <a href="#vitals" class="hover:text-accent transition-colors">The Lab</a>
+            <a href="#contact" class="hover:text-accent transition-colors">Concierge</a>
+        </div>
+
+        <div class="flex items-center space-x-6">
+            <i data-lucide="search" class="w-5 h-5 cursor-pointer hover:text-accent"></i>
+            <i data-lucide="shopping-bag" class="w-5 h-5 cursor-pointer hover:text-accent"></i>
+            <button class="md:hidden"><i data-lucide="menu"></i></button>
+        </div>
+    </nav>
+
+    <section class="relative h-screen flex items-center justify-center text-center px-4 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1617897903246-719242758052?q=80&w=2000" 
+                 class="w-full h-full object-cover opacity-20 scale-110 parallax-img" data-speed="2" alt="Pure Nature">
+        </div>
+        
+        <div class="z-10 max-w-4xl reveal">
+            <span class="text-[11px] uppercase tracking-[0.4em] text-accent mb-6 block">Beyond Topical Care</span>
+            <h1 class="text-6xl md:text-8xl font-serif mb-8 leading-tight">Your Vitals, <br><span class="italic font-normal">Reimagined.</span></h1>
+            <p class="text-lg md:text-xl font-light max-w-2xl mx-auto mb-12 leading-relaxed opacity-80">
+                The world’s first bio-adaptive skincare ecosystem. We synchronize AI health monitoring with high-performance botanicals to heal your skin from the inside out.
+            </p>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-6">
+                <a href="#collection" class="btn-magnetic px-10 py-5 bg-primary text-stone text-[10px] uppercase tracking-widest hover:bg-black transition-all">
+                    Explore Collection
+                </a>
+                <a href="#" class="group flex items-center gap-3 text-[10px] uppercase tracking-widest font-bold">
+                    Learn about Tres-Connect <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-2 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-40">
+            <i data-lucide="chevron-down"></i>
+        </div>
+    </section>
+
+    <section id="philosophy" class="py-32 px-8 md:px-24 bg-clay relative">
+        <div class="grid md:grid-cols-2 gap-20 items-center">
+            <div class="parallax-container aspect-[4/5] overflow-hidden reveal">
+                <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=1000" 
+                     class="w-full h-full object-cover parallax-img" data-speed="1.5" alt="Botany">
+            </div>
+            <div class="reveal">
+                <h2 class="text-4xl md:text-5xl font-serif mb-8">The Ethics of <br>Modern Radiance.</h2>
+                <div class="space-y-6 text-primary/70 leading-loose">
+                    <p>At TresCare, we believe that healthy, glowing skin starts with the perfect balance of nature and science. Our formulations are crafted with high-performance ingredients, combining the power of rare botanicals and cutting-edge research.</p>
+                    <p>Unlike traditional cosmetics, we integrate <strong>Real-Time Bio-Feedback</strong>. By monitoring your skin temperature and hydration via the Tres Connect patch, our products adapt to your environment, ensuring your barrier is always protected.</p>
+                </div>
+                <div class="mt-12 grid grid-cols-2 gap-8">
+                    <div>
+                        <span class="block text-2xl font-serif mb-2">100%</span>
+                        <span class="text-[10px] uppercase tracking-widest">Cruelty Free & Vegan</span>
+                    </div>
+                    <div>
+                        <span class="block text-2xl font-serif mb-2">0%</span>
+                        <span class="text-[10px] uppercase tracking-widest">Synthetic Fragrances</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="collection" class="py-32 bg-stone px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+                <div class="reveal">
+                    <span class="text-[10px] uppercase tracking-[0.3em] text-accent mb-4 block">The Essentials</span>
+                    <h2 class="text-5xl font-serif italic">Curated Formulations</h2>
+                </div>
+                <a href="#" class="text-[10px] uppercase tracking-widest border-b border-primary pb-2 reveal">View All Products</a>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="group cursor-pointer reveal">
+                    <div class="relative overflow-hidden bg-clay mb-6 aspect-[3/4]">
+                        <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1000" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Serum">
+                        <div class="absolute bottom-4 left-4">
+                            <span class="bg-white/80 backdrop-blur px-3 py-1 text-[9px] uppercase tracking-widest">Best Seller</span>
+                        </div>
+                    </div>
+                    <h3 class="font-serif text-xl mb-2">Bio-Active Reset Serum</h3>
+                    <p class="text-[11px] text-primary/50 uppercase tracking-widest mb-4">Hydration + Barrier Repair</p>
+                    <span class="text-lg font-light">₹4,200</span>
+                </div>
+
+                <div class="group cursor-pointer reveal" style="transition-delay: 200ms;">
+                    <div class="relative overflow-hidden bg-clay mb-6 aspect-[3/4]">
+                        <img src="https://images.unsplash.com/photo-1598440467795-46421059ecb6?q=80&w=1000" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Cleanser">
+                    </div>
+                    <h3 class="font-serif text-xl mb-2">Ceramide Cloud Cleanser</h3>
+                    <p class="text-[11px] text-primary/50 uppercase tracking-widest mb-4">Gentle pH Balancing</p>
+                    <span class="text-lg font-light">₹2,850</span>
+                </div>
+
+                <div class="group cursor-pointer reveal" style="transition-delay: 400ms;">
+                    <div class="relative overflow-hidden bg-clay mb-6 aspect-[3/4]">
+                        <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=1000" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Watch">
+                    </div>
+                    <h3 class="font-serif text-xl mb-2">Tres Connect Health Band</h3>
+                    <p class="text-[11px] text-primary/50 uppercase tracking-widest mb-4">AI Vital Monitoring</p>
+                    <span class="text-lg font-light">₹8,999</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="vitals" class="py-32 px-8 bg-primary text-stone overflow-hidden relative">
+        <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-24 items-start">
+            <div class="reveal">
+                <h2 class="text-5xl font-serif mb-12 italic leading-tight">Intelligent Care. <br>Driven by Data.</h2>
+                <div class="space-y-4">
+                    <div class="border-b border-stone/10 pb-6 cursor-pointer group" onclick="toggleAccordion(0)">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm uppercase tracking-widest">01. Vital Integration</span>
+                            <i data-lucide="plus" class="w-4 h-4 transition-transform group-[.active]:rotate-45"></i>
+                        </div>
+                        <p class="text-stone/50 text-sm leading-relaxed hidden accordion-content">Our AI syncs with your smart patch to track HR, SpO2, and skin temperature, suggesting skincare rituals based on your actual stress levels.</p>
+                    </div>
+                    <div class="border-b border-stone/10 pb-6 cursor-pointer group" onclick="toggleAccordion(1)">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm uppercase tracking-widest">02. Botanical Potency</span>
+                            <i data-lucide="plus" class="w-4 h-4 transition-transform group-[.active]:rotate-45"></i>
+                        </div>
+                        <p class="text-stone/50 text-sm leading-relaxed hidden accordion-content">We cold-press our oils to preserve the molecular integrity of the plant, ensuring every drop is bioactive.</p>
+                    </div>
+                    <div class="border-b border-stone/10 pb-6 cursor-pointer group" onclick="toggleAccordion(2)">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm uppercase tracking-widest">03. Clean Transparency</span>
+                            <i data-lucide="plus" class="w-4 h-4 transition-transform group-[.active]:rotate-45"></i>
+                        </div>
+                        <p class="text-stone/50 text-sm leading-relaxed hidden accordion-content">Non-toxic, cruelty-free, and ethically sourced. We believe in beauty without compromise.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="relative reveal">
+                <div class="aspect-square border border-stone/10 rounded-full flex items-center justify-center animate-[spin_20s_linear_infinite]">
+                    <div class="w-4/5 h-4/5 border border-stone/10 rounded-full"></div>
+                </div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=800" 
+                         class="w-64 h-64 rounded-full object-cover grayscale brightness-75" alt="Science">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 bg-stone">
+        <div class="max-w-4xl mx-auto text-center px-8 reveal">
+            <div class="flex justify-center gap-1 mb-10 text-accent">
+                <i data-lucide="star" class="fill-current w-4"></i>
+                <i data-lucide="star" class="fill-current w-4"></i>
+                <i data-lucide="star" class="fill-current w-4"></i>
+                <i data-lucide="star" class="fill-current w-4"></i>
+                <i data-lucide="star" class="fill-current w-4"></i>
+            </div>
+            <p class="text-2xl md:text-3xl font-serif italic leading-snug mb-10">
+                "TresCare has completely changed how I view my morning routine. Seeing my vitals sync with my serum recommendation feels like the future of beauty has finally arrived."
+            </p>
+            <span class="text-[10px] uppercase tracking-[0.4em] font-bold">— Elena R., Dermatologist</span>
+        </div>
+    </section>
+
+    <section id="contact" class="py-32 px-8 bg-clay">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-20">
+            <div class="reveal">
+                <h2 class="text-5xl font-serif mb-8 italic">The Concierge</h2>
+                <p class="text-primary/60 mb-12">Need personalized advice or have a question about our health-tech? Our specialists are available for digital consultation.</p>
+                <div class="space-y-4 text-sm">
+                    <p class="flex items-center gap-4"><i data-lucide="phone" class="w-4"></i> +91 76769 11184</p>
+                    <p class="flex items-center gap-4"><i data-lucide="mail" class="w-4"></i> concierge@trescare.in</p>
+                </div>
+            </div>
+            <form class="space-y-8 reveal">
+                <div class="relative group">
+                    <input type="text" placeholder="Your Name" class="w-full bg-transparent border-b border-primary/20 py-4 focus:outline-none focus:border-primary transition-colors peer placeholder-transparent">
+                    <label class="absolute left-0 top-0 text-[10px] uppercase tracking-widest text-primary/40 transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-focus:top-0 peer-focus:text-[10px]">Your Name</label>
+                </div>
+                <div class="relative group">
+                    <input type="email" placeholder="Email" class="w-full bg-transparent border-b border-primary/20 py-4 focus:outline-none focus:border-primary transition-colors peer placeholder-transparent">
+                    <label class="absolute left-0 top-0 text-[10px] uppercase tracking-widest text-primary/40 transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-focus:top-0 peer-focus:text-[10px]">Email Address</label>
+                </div>
+                <button type="submit" class="w-full py-5 bg-primary text-stone text-[10px] uppercase tracking-widest hover:bg-black transition-all">Send Inquiry</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-stone py-20 px-8 border-t border-primary/5">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-20">
+            <div class="col-span-2">
+                <h3 class="text-2xl font-serif font-bold mb-6">TRESCARE</h3>
+                <p class="max-w-xs text-primary/60 text-sm leading-relaxed">Pioneering the intersection of artificial intelligence and biological care for a more mindful existence.</p>
+            </div>
+            <div>
+                <h4 class="text-[10px] uppercase tracking-widest font-bold mb-6">Discover</h4>
+                <ul class="space-y-4 text-sm text-primary/60">
+                    <li><a href="#" class="hover:text-primary transition-colors">Our Science</a></li>
+                    <li><a href="#" class="hover:text-primary transition-colors">Store Locator</a></li>
+                    <li><a href="#" class="hover:text-primary transition-colors">Ingredient Glossary</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-[10px] uppercase tracking-widest font-bold mb-6">Social</h4>
+                <div class="flex gap-6">
+                    <i data-lucide="instagram" class="w-5 h-5 cursor-pointer"></i>
+                    <i data-lucide="twitter" class="w-5 h-5 cursor-pointer"></i>
+                    <i data-lucide="facebook" class="w-5 h-5 cursor-pointer"></i>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto flex flex-col md:row justify-between items-center pt-8 border-t border-primary/5 text-[9px] uppercase tracking-widest text-primary/40">
+            <p>&copy; 2026 TresCare Wellness. All Rights Reserved.</p>
+            <div class="flex gap-8 mt-4 md:mt-0">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Intersection Observer for Reveal Animations
+        const observerOptions = { threshold: 0.15 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Parallax Effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            document.querySelectorAll('.parallax-img').forEach(img => {
+                const speed = img.getAttribute('data-speed') || 2;
+                const yPos = -(scrolled / speed);
+                img.style.transform = `translateY(${yPos}px)`;
+            });
+        });
+
+        // Magnetic Button Simulation
+        document.querySelectorAll('.btn-magnetic').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                btn.style.transform = `translate(${x * 0.3}px, ${y * 0.5}px)`;
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = `translate(0px, 0px)`;
+            });
+        });
+
+        // Accordion Toggle
+        function toggleAccordion(index) {
+            const items = document.querySelectorAll('.accordion-content');
+            const icons = document.querySelectorAll('.group i');
+            const wrappers = document.querySelectorAll('.group');
+            
+            items[index].classList.toggle('hidden');
+            wrappers[index].classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
